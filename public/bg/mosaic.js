@@ -232,7 +232,7 @@ export function startMosaic(canvas, options = {}) {
         phase: prev?.phase ?? Math.random() * TAU,
         pts: prev?.pts ?? [],
         next: prev?.next ?? st.time - travel(),
-        gapUntil: prev?.gapUntil ?? 0,
+        gapUntil: prev?.gapUntil ?? -Infinity,
       };
     });
   }

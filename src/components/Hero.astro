@@ -41,8 +41,8 @@ import Arrow from './Arrow.astro';
     const mosaic = startMosaic(canvas, {
       palette: themePalette().tesserae,
       channels: JSON.parse(canvas.dataset.channels || 'null'),
-      startFill: 0.35,
-      buildSeconds: 40,
+      startFill: 0,
+      buildSeconds: 24,
       scale: 0.9,
     });
     onThemeChange((p) => mosaic.set('palette', p.tesserae));
