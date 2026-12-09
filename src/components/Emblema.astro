@@ -1,0 +1,144 @@
+---
+import Arrow from './Arrow.astro';
+
+const repo = 'https://github.com/lstasiak/emblema';
+
+// What the code covers. Kept to things that do not change from one experiment to the next;
+// results live in the repository's findings, which are updated with each run.
+const scope = [
+  ['Data', 'Corpora downloaded from their sources and published as checksummed blocks of windows with a manifest. Each measurement becomes a token: channel, scaled value, time in the window, and time since that channel’s previous reading.'],
+  ['Model', 'A permutation-invariant transformer encoder over the set of tokens, with a learned vector per channel. Pretrained by reconstructing hidden sensors, stretches of time or single readings; adapted with a small head on the frozen encoder, LoRA or full fine-tuning.'],
+  ['Evaluation', 'Comparisons and thresholds registered before the runs; intervals over independent units (patients, engines); gradient-boosted trees and MiniRocket as baselines tuned the same way; a synthetic dataset as a positive control.'],
+  ['Engineering', 'Four bounded contexts in a layered, hexagonal design, with dependency rules checked by import-linter in CI. Typed Python, a Docker stack with PostgreSQL, S3-compatible storage, MLflow and RabbitMQ with Celery, and a FastAPI service with ONNX Runtime.'],
+];
+---
+
+<section class="section emblema" id="emblema" aria-labelledby="emblema-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label">Current project · in development</p>
+      <h2 id="emblema-title">Emblema</h2>
+      <p class="lede">Self-supervised representation learning for multichannel sensor data with irregular sampling.</p>
+    </header>
+    <div class="intro">
+      <p>
+        Sensor datasets differ in how many channels they have and how often each channel is read. A turbofan engine
+        reports 21 sensors every cycle; an intensive-care stay has a heart rate every few minutes and some laboratory
+        values twice a day. Emblema turns every measurement into a token, so one transformer encoder can read any set
+        of sensors without resampling or imputation.
+      </p>
+      <p>
+        The encoder is pretrained without labels on several corpora and then adapted to small labelled tasks. The
+        project measures whether this pretraining helps, compared with training from scratch and with tuned classical
+        baselines.
+      </p>
+    </div>
+
+    <figure class="paper">
+      <img
+        src="/images/emblema-token-view.png"
+        width="1492"
+        height="982"
+        loading="lazy"
+        alt="Left: sensor readings of an intensive-care stay, where heart rate is read 189 times and glucose 5 times in 48 hours, and of a turbofan engine, where every sensor is read every cycle. Right: the same windows as tables of tokens with sensor, reading, scaled value, time and gap."
+      />
+      <figcaption>
+        Real data tokenised by Emblema’s code. Top: 48 hours of an intensive-care stay. Bottom: the last 50 cycles of
+        a turbofan engine. Right: the same windows as tokens.
+      </figcaption>
+    </figure>
+
+    <dl class="scope">
+      {
+        scope.map(([term, text]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <p class="results">
+      Results so far are preliminary and on validation data. They are kept up to date, with intervals and
+      limitations, in the repository’s findings.
+    </p>
+    <p class="links">
+      <a class="btn primary" href={repo}>Repository <Arrow /></a>
+      <a class="btn" href={`${repo}/blob/main/docs/findings.md`}>Findings <Arrow /></a>
+      <a class="btn" href={`${repo}/blob/main/docs/preregistration.md`}>Pre-registration <Arrow /></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .emblema {
+    border-top: 1px solid var(--line);
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+    color: var(--ink-2);
+  }
+  .paper {
+    margin: clamp(40px, 5vw, 64px) 0 0;
+    padding: clamp(16px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: #3a3f47;
+  }
+  .paper img {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 1100px;
+  }
+  .paper figcaption {
+    margin-top: 16px;
+    font-size: 14.5px;
+    max-width: 60em;
+  }
+  .scope {
+    margin: clamp(40px, 5vw, 64px) 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .scope div {
+    display: grid;
+    grid-template-columns: 11em minmax(0, 1fr);
+    gap: 8px 32px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .scope dt {
+    font-weight: 600;
+  }
+  .scope dd {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 16px;
+    max-width: 52em;
+  }
+  .results {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 52em;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  @media (max-width: 900px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .scope div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

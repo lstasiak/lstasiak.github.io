@@ -1,0 +1,166 @@
+---
+import { site } from '../data/site';
+import Arrow from './Arrow.astro';
+---
+
+<section class="hero" id="top">
+  <canvas
+    class="hero-bg"
+    id="hero-mosaic"
+    data-channels={JSON.stringify(site.heroChannels)}
+    role="img"
+    aria-label="Animation: sensor readings on irregular clocks become tokens and are set like tesserae into a mosaic panel"
+  ></canvas>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="label">{site.role}</p>
+    <h1>{site.name}</h1>
+    <p class="lede">
+      I work across machine learning and Python backend development: deep learning for sensor and scientific data,
+      processing of large datasets, and the APIs and data pipelines around models.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#emblema">Current project</a>
+      <a class="btn" href={site.github}>GitHub <Arrow /></a>
+      <a class="btn" href={site.linkedin}>LinkedIn <Arrow /></a>
+      {site.cv && <a class="btn" href={site.cv}>CV (PDF)</a>}
+    </div>
+    <p class="now">
+      <span class="pulse" aria-hidden="true"></span>
+      <span><a href="#emblema">Emblema</a>: self-supervised learning for multichannel sensor data with irregular sampling. In development.</span>
+    </p>
+    <p class="hero-note">Background: sensor readings with irregular timing are turned into tokens and laid out as a mosaic.</p>
+  </div>
+</section>
+
+<script is:inline type="module">
+  import { startMosaic } from '/bg/mosaic.js';
+  import { themePalette, onThemeChange } from '/bg/palettes.js';
+  const canvas = document.getElementById('hero-mosaic');
+  if (canvas) {
+    const mosaic = startMosaic(canvas, {
+      palette: themePalette().tesserae,
+      channels: JSON.parse(canvas.dataset.channels || 'null'),
+      startFill: 0.35,
+      buildSeconds: 40,
+      scale: 0.9,
+    });
+    onThemeChange((p) => mosaic.set('palette', p.tesserae));
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: 112px 0 72px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 52% 75% at 14% 50%, rgba(var(--scrim), 0.94), rgba(var(--scrim), 0.7) 55%, transparent 85%),
+      linear-gradient(to bottom, transparent 80%, var(--bg));
+  }
+  .hero-inner > * {
+    max-width: min(560px, 42vw);
+  }
+  h1 {
+    font-size: clamp(52px, 6.6vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .lede {
+    margin-top: 26px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .now {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+  .now a {
+    color: var(--ink);
+  }
+  .pulse {
+    position: relative;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+  .pulse::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    animation: ping 2.4s ease-out infinite;
+  }
+  @keyframes ping {
+    from {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse::after {
+      animation: none;
+    }
+  }
+  .hero-note {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  /* Narrow screens: the text first, then the mosaic as a figure under it. */
+  @media (max-width: 1100px) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 112px 0 24px;
+    }
+    .hero-inner > * {
+      max-width: 40em;
+    }
+    .hero-bg {
+      position: relative;
+      inset: auto;
+      order: 2;
+      height: clamp(460px, 70vw, 620px);
+      margin-top: 24px;
+    }
+    .hero-scrim {
+      display: none;
+    }
+  }
+</style>

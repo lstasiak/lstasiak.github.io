@@ -1,0 +1,129 @@
+---
+import { about, education, skills } from '../data/site';
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap cols">
+    <div>
+      <h2 id="about-title">About</h2>
+      <div class="bio">
+        {about.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <h3 class="sub">Education</h3>
+      <ul class="edu">
+        {
+          education.map((e) => (
+            <li>
+              <span class="deg">{e.degree}</span>
+              <div>
+                <p class="field">{e.field}</p>
+                {e.school && <p class="detail">{e.school}</p>}
+                {e.thesis && (
+                  <p class="detail">
+                    Thesis: {e.thesisUrl ? <a href={e.thesisUrl}>{e.thesis}</a> : e.thesis}
+                  </p>
+                )}
+                {e.detail && <p class="detail">{e.detail}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="off">{about.offHours}</p>
+    </div>
+    <div class="skills">
+      <h3>Toolbox</h3>
+      {
+        skills.map((s) => (
+          <div class="group">
+            <p class="group-name">{s.group}</p>
+            <ul class="chips">
+              {s.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    border-top: 1px solid var(--line);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+  }
+  .bio {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+    color: var(--ink-2);
+    max-width: 36em;
+  }
+  .sub {
+    margin-top: 44px;
+  }
+  .edu {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .edu li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .deg {
+    color: var(--accent);
+    font: 500 14px/1.75 var(--font-mono);
+  }
+  .field {
+    font-weight: 600;
+  }
+  .detail {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+  .detail a {
+    color: var(--ink-2);
+  }
+  .off {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 36em;
+  }
+  .skills {
+    display: grid;
+    align-content: start;
+    gap: 26px;
+    padding: clamp(24px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+  }
+  .group-name {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .edu li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

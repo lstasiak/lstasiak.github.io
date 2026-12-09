@@ -1,0 +1,251 @@
+/*
+  VOICE: a research engineer's site: calm, exact, a little warm. Lets the live figures speak.
+  IDEA: a mosaic of data: scattered readings set like tesserae into one picture, by day and by night.
+  PICTURE: live simulations: the mosaic in the hero, an Ising lattice in its project, a starlit network under Contact.
+  COLOUR and TYPE: day is Pompeian red on lime plaster; night is deep blue with moonlight and starlight. Space Grotesk, Inter, JetBrains Mono.
+  LAYOUT: full-bleed hero figure, then a 1200px column.
+
+  Two themes, set on <html data-theme> before first paint (see Base.astro). The canvas colours for
+  each theme are in public/bg/palettes.js and must match these.
+*/
+:root,
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --bg: #060814;
+  --bg-2: #0c1024;
+  --bg-3: #131838;
+  --line: #1c2346;
+  --line-2: #2c3462;
+  --ink: #eef1ff;
+  --ink-2: #cdd3f0;
+  --muted: #97a0c8;
+  --accent: #aab8ff;
+  --accent-hover: #c4ceff;
+  --accent-ink: #0a0f2e;
+  --paper: #f1eff6;
+  --scrim: 6, 8, 20;
+}
+
+:root[data-theme='day'] {
+  color-scheme: light;
+  --bg: #f3efe7;
+  --bg-2: #ece6da;
+  --bg-3: #e3dbcc;
+  --line: #d9d0c1;
+  --line-2: #c6baa7;
+  --ink: #1b1a18;
+  --ink-2: #3b3833;
+  --muted: #615b52;
+  --accent: #b8321f;
+  --accent-hover: #9f2a19;
+  --accent-ink: #fff6f0;
+  --paper: #fbf9f4;
+  --scrim: 243, 239, 231;
+}
+
+:root {
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', var(--font-sans);
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --wrap: 1200px;
+  --gutter: max(5vw, 20px);
+  --radius: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+  font: 400 17px/1.6 var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(80px, 11vw, 140px);
+}
+
+.label {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.lede {
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 40em;
+}
+
+.sec-head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--bg-2) 75%, transparent);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--muted);
+  background: var(--bg-3);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--ink-2);
+  background: var(--bg-2);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  letter-spacing: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.skip:focus {
+  top: 12px;
+}

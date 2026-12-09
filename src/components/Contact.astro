@@ -1,0 +1,89 @@
+---
+import { site } from '../data/site';
+import Arrow from './Arrow.astro';
+
+const year = new Date().getFullYear();
+// The address is never in the HTML as text: it is stored reversed and base64-encoded and
+// assembled in the browser on click, which keeps it away from most address harvesters.
+const hiddenEmail = site.email ? Buffer.from([...site.email].reverse().join('')).toString('base64') : null;
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Contact</h2>
+    <p class="lede">
+      Open to machine learning engineering roles and to collaboration on deep learning and data processing
+      projects.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href={site.linkedin}>LinkedIn <Arrow /></a>
+      <a class="btn" href={site.github}>GitHub <Arrow /></a>
+      {
+        hiddenEmail && (
+          <button class="btn" id="email" type="button" data-e={hiddenEmail}>
+            Show email address
+          </button>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap foot">
+    <p>© {year} {site.name}</p>
+    <p>Built with Astro, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script is:inline>
+  (() => {
+    const button = document.getElementById('email');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      const address = [...atob(button.dataset.e)].reverse().join('');
+      const link = document.createElement('a');
+      link.className = 'btn';
+      link.href = `mailto:${address}`;
+      link.textContent = address;
+      button.replaceWith(link);
+      link.focus();
+    });
+  })();
+</script>
+
+<style>
+  .contact {
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: clamp(40px, 5vw, 64px);
+  }
+  .lede {
+    margin-top: 18px;
+    max-width: 34em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .actions :global(button) {
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 28px 36px;
+  }
+</style>
